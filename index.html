@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Johan Tapia, PhD - Currículum Profesional</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-blue: #1e3a8a;
+            --secondary-blue: #3b82f6;
+            --accent-gold: #d97706;
+            --dark-gray: #1f2937;
+            --light-gray: #f3f4f6;
+            --text-dark: #111827;
+            --text-light: #6b7280;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #f3f4f6 0%, #e5e7eb 100%);
+            color: var(--text-dark);
+            line-height: 1.7;
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(135deg, var(--primary-blue) 0%, var(--secondary-blue) 100%);
+            color: white;
+            padding: 60px 20px 40px;
+            text-align: center;
+            position: relative;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .profile-section {
+            max-width: 1000px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 40px;
+            flex-wrap: wrap;
+        }
+
+        .profile-image {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            border: 5px solid white;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+            object-fit: cover;
+        }
+
+        .profile-info {
+            text-align: left;
+        }
+
+        .profile-info h1 {
+            font-size: 3rem;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        .profile-info .title {
+            font-size: 1.5rem;
+            opacity: 0.95;
+            margin-bottom: 15px;
+        }
+
+        .contact-info {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin-top: 20px;
+            font-size: 1rem;
+        }
+
+        .contact-info a {
+            color: white;
+            text-decoration: none;
+            transition: opacity 0.3s;
+        }
+
+        .contact-info a:hover {
+            opacity: 0.8;
+        }
+
+        /* Container */
+        .container {
+            max-width: 1100px;
+            margin: -30px auto 0;
+            padding: 0 20px 60px;
+            position: relative;
+        }
+
+        /* Section Card */
+        .section-card {
+            background: white;
+            border-radius: 12px;
+            padding: 40px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.07);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .section-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .section-title {
+            font-size: 2rem;
+            color: var(--primary-blue);
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 3px solid var(--accent-gold);
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .section-title::before {
+            content: '';
+            width: 8px;
+            height: 40px;
+            background: var(--accent-gold);
+            border-radius: 4px;
+        }
+
+        /* Profile Summary */
+        .profile-summary {
+            font-size: 1.15rem;
+            line-height: 1.8;
+            color: var(--text-dark);
+            text-align: justify;
+        }
+
+        /* Education & Experience */
+        .item {
+            margin-bottom: 25px;
+            padding: 20px;
+            background: var(--light-gray);
+            border-radius: 8px;
+            border-left: 4px solid var(--secondary-blue);
+        }
+
+        .item h3 {
+            color: var(--primary-blue);
+            font-size: 1.3rem;
+            margin-bottom: 8px;
+        }
+
+        .item .meta {
+            color: var(--text-light);
+            font-size: 0.95rem;
+            margin-bottom: 12px;
+            font-style: italic;
+        }
+
+        .item ul {
+            margin-left: 20px;
+            margin-top: 10px;
+        }
+
+        .item li {
+            margin-bottom: 8px;
+            color: var(--text-dark);
+        }
+
+        /* Skills Grid */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .skill-item {
+            background: var(--light-gray);
+            padding: 15px 20px;
+            border-radius: 8px;
+            border-left: 4px solid var(--accent-gold);
+            font-weight: 500;
+            transition: all 0.3s;
+        }
+
+        .skill-item:hover {
+            background: var(--secondary-blue);
+            color: white;
+            transform: translateX(5px);
+        }
+
+        /* Publications */
+        .publication {
+            background: var(--light-gray);
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            border-left: 4px solid var(--accent-gold);
+        }
+
+        .publication h4 {
+            color: var(--primary-blue);
+            margin-bottom: 8px;
+            font-size: 1.1rem;
+        }
+
+        .publication p {
+            color: var(--text-light);
+            font-size: 0.95rem;
+        }
+
+        /* Links Section */
+        .external-links {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            align-items: center;
+            margin-top: 30px;
+            flex-wrap: wrap;
+        }
+
+        .external-links a {
+            color: var(--text-light);
+            text-decoration: none;
+            font-size: 0.95rem;
+            transition: color 0.3s;
+        }
+
+        .external-links a:hover {
+            color: var(--secondary-blue);
+        }
+
+        /* Social Links Footer */
+        .social-footer {
+            background: var(--primary-blue);
+            color: white;
+            padding: 40px 20px;
+            text-align: center;
+            margin-top: 40px;
+        }
+
+        .social-footer h3 {
+            margin-bottom: 25px;
+            font-size: 1.8rem;
+        }
+
+        .social-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .social-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: white;
+            color: var(--primary-blue);
+            padding: 15px 30px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: all 0.3s;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .social-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+            background: var(--accent-gold);
+            color: white;
+        }
+
+        /* Badges */
+        .badge {
+            display: inline-block;
+            background: var(--secondary-blue);
+            color: white;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            margin: 5px 5px 5px 0;
+            font-weight: 500;
+        }
+
+        .badge.gold {
+            background: var(--accent-gold);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .profile-section {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .profile-info {
+                text-align: center;
+            }
+
+            .profile-info h1 {
+                font-size: 2rem;
+            }
+
+            .section-card {
+                padding: 25px;
+            }
+
+            .section-title {
+                font-size: 1.5rem;
+            }
+
+            .contact-info {
+                flex-direction: column;
+                gap: 10px;
+            }
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .section-card {
+            animation: fadeInUp 0.6s ease-out;
+        }
+
+        .timeline {
+            position: relative;
+            padding-left: 30px;
+            border-left: 3px solid var(--secondary-blue);
+            margin: 20px 0;
+        }
+
+        .timeline-item {
+            margin-bottom: 30px;
+            position: relative;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -36px;
+            top: 5px;
+            width: 12px;
+            height: 12px;
+            background: var(--accent-gold);
+            border-radius: 50%;
+            border: 3px solid white;
+            box-shadow: 0 0 0 3px var(--secondary-blue);
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="profile-section">
+            <img src="https://drive.google.com/uc?export=view&id=10gA7F1cKrKkd5n3I_gDNd0AiNf0dBkB5" alt="Johan Tapia" class="profile-image">
+            <div class="profile-info">
+                <h1>Johan Tapia, PhD</h1>
+                <div class="title">Director de Proyectos | Especialista en IA y Ciberseguridad</div>
+                <div class="contact-info">
+                    <span>📍 Distrito Nacional, República Dominicana</span>
+                    <span>📧 <a href="mailto:johantbueno@gmail.com">johantbueno@gmail.com</a></span>
+                    <span>📱 +1 809 868 4994</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
+        <!-- Perfil Profesional -->
+        <div class="section-card">
+            <h2 class="section-title">Perfil Profesional</h2>
+            <div class="profile-summary">
+                Profesional con más de <strong>10 años de experiencia</strong> liderando equipos multidisciplinarios y gestionando proyectos en sectores de proyectos, tecnología y formación. Con <strong>doctorado (PhD) en Dirección de Proyectos</strong> y maestrías en Gerencia Moderna, Inteligencia Artificial y Ciberseguridad. He dirigido unidades académicas, tecnológicas y médicas, supervisando colaboradores y promoviendo entornos de trabajo orientados a resultados. Como docente y facilitador, he impartido formación en diferentes áreas en <strong>INFOTEP, INAP, CAPGEFI y OyM</strong>.
+            </div>
+        </div>
+
+        <!-- Formación Académica -->
+        <div class="section-card">
+            <h2 class="section-title">Formación Académica</h2>
+            
+            <div class="item">
+                <h3>PhD en Dirección de Proyectos</h3>
+                <div class="meta">UIIX</div>
+                <span class="badge gold">Doctorado</span>
+            </div>
+
+            <div class="item">
+                <h3>Maestría en Inteligencia Artificial</h3>
+                <div class="meta">Universidad Alfonso X el Sabio (UAX)</div>
+                <span class="badge">Maestría</span>
+            </div>
+
+            <div class="item">
+                <h3>Maestría en Ciberseguridad</h3>
+                <div class="meta">UNICARIBE</div>
+                <span class="badge">Maestría</span>
+            </div>
+
+            <div class="item">
+                <h3>Maestría en Gerencia Moderna</h3>
+                <div class="meta">Universidad Católica de Santo Domingo (UCSD)</div>
+                <span class="badge">Maestría</span>
+            </div>
+
+            <div class="item">
+                <h3>Ingeniería en Software</h3>
+                <div class="meta">UAPA - Magna Cum Laude</div>
+                <span class="badge gold">Ingeniero</span>
+            </div>
+
+            <div class="item">
+                <h3>Especialización en Administración Pública</h3>
+                <div class="meta">UNIR - Gestión Municipal y Regional</div>
+                <span class="badge">Especialización</span>
+            </div>
+
+            <div class="item">
+                <h3>Six Sigma Black Belt</h3>
+                <div class="meta">Georgia University</div>
+                <span class="badge">Certificación Profesional</span>
+            </div>
+        </div>
+
+        <!-- Experiencia Profesional -->
+        <div class="section-card">
+            <h2 class="section-title">Experiencia Profesional Destacada</h2>
+
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="item">
+                        <h3>Encargado de la División de Bases de Datos</h3>
+                        <div class="meta">Ministerio de Medio Ambiente y Recursos Naturales (MIMARENA) | 2024 – 2025</div>
+                        <ul>
+                            <li>Gestión y administración de bases de datos institucionales</li>
+                            <li>Implementación de sistemas de información ambiental</li>
+                            <li>Coordinación de equipos técnicos para optimización de datos</li>
+                            <li>Desarrollo de estrategias de integridad y seguridad de datos</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="item">
+                        <h3>Director Nacional</h3>
+                        <div class="meta">Comisión Médica Nacional y Regional – CNSS | 2020 – 2021</div>
+                        <ul>
+                            <li>Dirección operativa y estratégica de las comisiones médicas en todo el territorio nacional</li>
+                            <li>Supervisión de <strong>más de 30 colaboradores</strong> en niveles regionales y nacionales</li>
+                            <li>Coordinación de procesos institucionales con el Consejo Nacional de Seguridad Social</li>
+                            <li>Gestión de decisiones médicas administrativas en seguridad social y salud laboral</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="item">
+                        <h3>Gerente de Tecnología e Innovación</h3>
+                        <div class="meta">Kepler Investment | 2020 – Presente</div>
+                        <ul>
+                            <li>Gestión del área informática: planificación, control y evaluación de desempeño</li>
+                            <li>Supervisión de <strong>6 colaboradores</strong> en diferentes niveles funcionales</li>
+                            <li>Dirección de proyectos tecnológicos en entornos corporativos</li>
+                            <li>Rediseño de procesos mediante soluciones digitales y automatización</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="item">
+                        <h3>Encargado del Área de Tecnología</h3>
+                        <div class="meta">Centro de Capacitación Empresarial y Desarrollo (CCDE) | 2020 – Presente</div>
+                        <ul>
+                            <li>Supervisión de <strong>más de 25 facilitadores y colaboradores</strong></li>
+                            <li>Coordinación de proyectos tecnológicos educativos y corporativos</li>
+                            <li>Diseño de infraestructuras tecnológicas para capacitaciones</li>
+                            <li>Desarrollo de contenidos en Excel, Power BI y TICs</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Experiencia Docente -->
+        <div class="section-card">
+            <h2 class="section-title">Experiencia Docente y Facilitación</h2>
+
+            <div class="skills-grid">
+                <div class="skill-item">
+                    <strong>INFOTEP</strong><br>
+                    Tecnología e Inteligencia Artificial
+                </div>
+                <div class="skill-item">
+                    <strong>INAP</strong><br>
+                    Gerencia, Liderazgo y Gestión de Proyectos
+                </div>
+                <div class="skill-item">
+                    <strong>CAPGEFI</strong><br>
+                    Gestión de Proyectos de Inversión Pública
+                </div>
+                <div class="skill-item">
+                    <strong>Academia M&T</strong><br>
+                    Desarrollo Gerencial y Análisis de Datos
+                </div>
+                <div class="skill-item">
+                    <strong>OyM</strong><br>
+                    Asesoría de Trabajo Final de Grado
+                </div>
+                <div class="skill-item">
+                    <strong>Power BI & Excel</strong><br>
+                    Análisis de Datos Avanzado
+                </div>
+            </div>
+        </div>
+
+        <!-- Publicaciones -->
+        <div class="section-card">
+            <h2 class="section-title">Publicaciones y Contribuciones Científicas</h2>
+
+            <div class="publication">
+                <h4>Capítulo de Libro Publicado (2023)</h4>
+                <p><strong>Tapia, J.</strong> "Análisis de la capacidad de ChatGPT en relación con el sistema educativo de República Dominicana". En: <em>ChatGPT Uprising: Provocative Perspectives on its Role in Higher Education</em>.</p>
+            </div>
+
+            <div class="publication">
+                <h4>Revisor Científico y Organizador en Conferencias Internacionales</h4>
+                <ul style="margin-left: 20px; margin-top: 10px;">
+                    <li><strong>SAIM 2024</strong> – International Conference on Soft Computing, AI and Applications</li>
+                    <li><strong>SCAI 2023</strong> – International Conference on Artificial Intelligence</li>
+                    <li><strong>NLDML 2024</strong> – Conference on NLP, Data Mining and Machine Learning</li>
+                    <li><strong>CYBI 2024</strong> – International Conference on Cybernetics & Informatics</li>
+                    <li><strong>AIIoT 2023</strong> – Conference on AI and IoT</li>
+                </ul>
+            </div>
+
+            <div class="publication">
+                <h4>Auditor Académico</h4>
+                <p><strong>American Journal of Information Science and Technology</strong> – Evaluando artículos sobre tecnologías emergentes y ciberseguridad.</p>
+            </div>
+
+            <div class="external-links">
+                <a href="https://scholar.google.com/citations?hl=es&user=_xC4zHwAAAAJ" target="_blank">📚 Google Scholar</a>
+                <a href="https://orcid.org/0000-0002-5000-7580" target="_blank">🔬 ORCID</a>
+                <a href="https://github.com/johantbueno" target="_blank">💻 GitHub</a>
+            </div>
+        </div>
+
+        <!-- Certificaciones Destacadas -->
+        <div class="section-card">
+            <h2 class="section-title">Certificaciones Profesionales Destacadas</h2>
+
+            <div class="skills-grid">
+                <div class="skill-item">Diplomado en Liderazgo Organizacional - INAP</div>
+                <div class="skill-item">PMP - Google Project Management</div>
+                <div class="skill-item">PMI Certificate Member</div>
+                <div class="skill-item">Six Sigma Black Belt</div>
+                <div class="skill-item">Gestión del Talento Humano - UNAM</div>
+                <div class="skill-item">Gestión de Personas y Equipos - IESE</div>
+                <div class="skill-item">Facilitador Acreditado INAP</div>
+                <div class="skill-item">Facilitador INFOTEP</div>
+                <div class="skill-item">Habilitación Didáctica - UAPA</div>
+                <div class="skill-item">ITIL v2 Foundation</div>
+                <div class="skill-item">Gestión Pública BID (130 horas)</div>
+                <div class="skill-item">Evaluación de Impacto - MIT</div>
+            </div>
+        </div>
+
+        <!-- Áreas de Expertise -->
+        <div class="section-card">
+            <h2 class="section-title">Áreas de Expertise</h2>
+            
+            <div style="display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px;">
+                <span class="badge">Dirección de Proyectos</span>
+                <span class="badge">Inteligencia Artificial</span>
+                <span class="badge">Ciberseguridad</span>
+                <span class="badge">Análisis de Datos</span>
+                <span class="badge">Gestión de Equipos</span>
+                <span class="badge">Liderazgo</span>
+                <span class="badge gold">Power BI</span>
+                <span class="badge gold">Excel Avanzado</span>
+                <span class="badge">Planificación Estratégica</span>
+                <span class="badge">Gestión Pública</span>
+                <span class="badge">Desarrollo Organizacional</span>
+                <span class="badge">Six Sigma</span>
+                <span class="badge">Transformación Digital</span>
+                <span class="badge">Docencia Universitaria</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer con Redes Sociales -->
+    <div class="social-footer">
+        <h3>Conecta Conmigo</h3>
+        <p style="margin-bottom: 30px; opacity: 0.9;">Encuentra más información en LinkedIn</p>
+        <div class="social-buttons">
+            <a href="https://www.linkedin.com/in/johan-tapia-192183281/" target="_blank" class="social-btn">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/>
+                </svg>
+                Ver LinkedIn
+            </a>
+            <a href="https://drive.google.com/file/d/16rf6eBvsFDuPgriaXYb7DIhIPZJRBDsU/view?usp=sharing" target="_blank" class="social-btn">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z"/>
+                </svg>
+                Descargar CV
+            </a>
+        </div>
+        <p style="margin-top: 40px; opacity: 0.7; font-size: 0.9rem;">
+            © 2025 Johan Tapia, PhD - Todos los derechos reservados
+        </p>
+    </div>
+</body>
+</html>
